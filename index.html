@@ -10,24 +10,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="features.css">
   <script defer src="script.js"></script>
 </head>
 <body>
-  <div class="loader" aria-hidden="true"><span class="loader-mark">BT</span><span class="loader-line"></span><small>BAKING SOMETHING GOOD</small></div>
+  <div class="loader" aria-hidden="true"><span class="loader-mark">BT<span>✳</span></span><span class="loader-line"></span><small>BAKING SOMETHING GOOD</small></div>
   <header class="site-header" id="top">
     <a class="brand" href="#home" aria-label="BIG TREAT PLC home">
       <span class="brand-mark">BT<span>✳</span></span>
       <span class="brand-copy"><strong>BIG TREAT</strong><small>PLC · BAKERY & MORE</small></span>
     </a>
     <nav class="main-nav" aria-label="Main navigation">
-      <span class="nav-glider" aria-hidden="true"></span>
+      <span class="nav-glider" aria-hidden="true"></span><span class="nav-cursor-glass" aria-hidden="true"></span>
       <a class="nav-link active" href="#home">Home</a>
       <a class="nav-link" href="#story">Our story</a>
       <a class="nav-link" href="#menu">The menu</a>
       <a class="nav-link" href="#gallery">Gallery</a>
       <a class="nav-link" href="#visit">Find us</a>
     </nav>
-    <a class="header-cta" href="https://glovoapp.com/ng/en/island-lagos/big-treat-los?utm_source=google&utm_medium=organic&utm_campaign=google_reserve_place_order_action" target="_blank" rel="noopener">Order a treat <span>↗</span></a>
+    <div class="header-actions"><button class="cart-trigger" type="button" aria-label="Open shopping cart">Bag <span class="cart-count">0</span></button><a class="header-cta" href="https://glovoapp.com/ng/en/island-lagos/big-treat-los?utm_source=google&utm_medium=organic&utm_campaign=google_reserve_place_order_action" target="_blank" rel="noopener">Order a treat <span>↗</span></a></div>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><i></i><i></i></button>
   </header>
 
@@ -63,12 +64,17 @@
     <section class="menu-section section-pad" id="menu">
       <div class="section-kicker">02 / GOOD THINGS TO EAT</div>
       <div class="section-heading reveal"><div><p class="eyebrow">MADE FOR YOUR CRAVINGS</p><h2>Meet your next<br><em>favourite.</em></h2></div><p>A little something for every mood, every celebration and every “just because”.</p></div>
-      <div class="menu-grid">
-        <article class="menu-card reveal"><div class="menu-image"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85" alt="Decorated celebration cake"><span class="card-index">01</span></div><div class="menu-meta"><h3>Cakes</h3><span>For the sweet moments ↗</span></div></article>
-        <article class="menu-card reveal"><div class="menu-image"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85" alt="Freshly baked bread"><span class="card-index">02</span></div><div class="menu-meta"><h3>Bread</h3><span>Fresh from the oven ↗</span></div></article>
-        <article class="menu-card reveal"><div class="menu-image"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85" alt="Golden croissants and pastries"><span class="card-index">03</span></div><div class="menu-meta"><h3>Pastries</h3><span>Little bites of joy ↗</span></div></article>
+      <div class="menu-filters" role="group" aria-label="Filter menu">
+        <button class="filter-chip active" data-filter="all">Everything</button><button class="filter-chip" data-filter="cakes">Cakes</button><button class="filter-chip" data-filter="bread">Bread</button><button class="filter-chip" data-filter="pastries">Pastries</button><button class="filter-chip" data-filter="snacks">Snacks</button><button class="filter-chip" data-filter="drinks">Drinks</button>
       </div>
-      <p class="menu-disclaimer">Menu categories shown as a preview. Product availability and prices may vary.</p>
+      <div class="menu-grid product-grid">
+        <article class="menu-card product-card reveal" data-category="cakes" data-name="Celebration cake" data-price="0"><button class="product-image menu-image lightbox-trigger" type="button" aria-label="View celebration cake photo"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85" alt="Decorated celebration cake"><span class="card-index">01</span><span class="image-zoom">↗ View</span></button><div class="menu-meta"><div><h3>Celebration cakes</h3><small>Made for the big moments</small></div><button class="add-cart" type="button" data-product="Celebration cake">Ask price +</button></div></article>
+        <article class="menu-card product-card reveal" data-category="bread" data-name="Fresh bakery bread" data-price="0"><button class="product-image menu-image lightbox-trigger" type="button" aria-label="View fresh bread photo"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85" alt="Freshly baked bread"><span class="card-index">02</span><span class="image-zoom">↗ View</span></button><div class="menu-meta"><div><h3>Fresh bread</h3><small>Fresh from the oven</small></div><button class="add-cart" type="button" data-product="Fresh bakery bread">Ask price +</button></div></article>
+        <article class="menu-card product-card reveal" data-category="pastries" data-name="Golden pastries" data-price="0"><button class="product-image menu-image lightbox-trigger" type="button" aria-label="View pastries photo"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85" alt="Golden croissants and pastries"><span class="card-index">03</span><span class="image-zoom">↗ View</span></button><div class="menu-meta"><div><h3>Pastries</h3><small>Little bites of joy</small></div><button class="add-cart" type="button" data-product="Golden pastries">Ask price +</button></div></article>
+        <article class="menu-card product-card reveal" data-category="snacks" data-name="Bakery snacks" data-price="0"><button class="product-image menu-image lightbox-trigger" type="button" aria-label="View bakery snacks photo"><img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=900&q=85" alt="Assorted bakery snacks"><span class="card-index">04</span><span class="image-zoom">↗ View</span></button><div class="menu-meta"><div><h3>Snacks</h3><small>For anytime cravings</small></div><button class="add-cart" type="button" data-product="Bakery snacks">Ask price +</button></div></article>
+        <article class="menu-card product-card reveal" data-category="drinks" data-name="Refreshing drinks" data-price="0"><button class="product-image menu-image lightbox-trigger" type="button" aria-label="View drinks photo"><img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=900&q=85" alt="Freshly served cafe drinks"><span class="card-index">05</span><span class="image-zoom">↗ View</span></button><div class="menu-meta"><div><h3>Drinks</h3><small>A refreshing little pause</small></div><button class="add-cart" type="button" data-product="Refreshing drinks">Ask price +</button></div></article>
+      </div>
+      <p class="menu-disclaimer">Product categories are a sample catalogue. Prices are not listed until BIG TREAT confirms current products and prices. Add an item to your enquiry bag to ask the team.</p>
       <div class="center-action"><a class="button button-dark" href="https://glovoapp.com/ng/en/island-lagos/big-treat-los?utm_source=google&utm_medium=organic&utm_campaign=google_reserve_place_order_action" target="_blank" rel="noopener">Order through Glovo <span>↗</span></a></div>
     </section>
 
@@ -82,6 +88,26 @@
         <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=900&q=85" alt="Sweet bakery treats" onerror="this.src='https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=900&q=85'"></div>
         <div class="gallery-item reveal"><img src="https://images.unsplash.com/photo-1557925923-cd4648e211a0?auto=format&fit=crop&w=900&q=85" alt="Freshly prepared cake"></div>
       </div>
+      <p class="gallery-hint">Tap any photo to take a closer look.</p>
+    </section>
+
+    <section class="reviews-section section-pad" id="reviews">
+      <div class="section-kicker">04 / KIND WORDS & GOOD EXPERIENCES</div>
+      <div class="section-heading reveal"><div><p class="eyebrow">YOUR EXPERIENCE MATTERS</p><h2>Made better<br><em>together.</em></h2></div><p>We'd love to hear about your BIG TREAT experience. Read customer feedback or share your own review.</p></div>
+      <div class="review-panel reveal"><div class="review-stars" aria-label="Customer feedback">★★★★★</div><h3>Have you visited BIG TREAT?</h3><p>Explore the latest customer ratings and reviews on Google. We don't publish made-up testimonials or ratings here.</p><a class="button button-dark" href="https://www.google.com/search?q=BIG+TREAT+PLC+Aguda+Lagos+reviews" target="_blank" rel="noopener">Read Google reviews ↗</a></div>
+    </section>
+
+    <section class="cake-section section-pad" id="custom-cake">
+      <div class="cake-panel reveal"><div class="cake-copy"><p class="eyebrow">A CAKE MADE YOUR WAY</p><h2>Dream it.<br><em>We’ll help sweeten it.</em></h2><p>Tell us a little about the cake you're imagining. Your request will open in WhatsApp so the team can confirm details, availability and pricing.</p></div>
+      <form class="cake-form" id="cake-form">
+        <label>Your name<input name="customer" required placeholder="Name"></label>
+        <label>Phone number<input name="phone" required type="tel" placeholder="Your phone number"></label>
+        <label>Celebration<select name="occasion" required><option value="">Choose an occasion</option><option>Birthday</option><option>Wedding</option><option>Anniversary</option><option>Graduation</option><option>Other celebration</option></select></label>
+        <label>Preferred date<input name="date" type="date" required></label>
+        <label>Size / servings<input name="size" placeholder="e.g. 10 servings"></label>
+        <label>Design and flavour notes<textarea name="notes" rows="3" placeholder="Describe the cake you have in mind"></textarea></label>
+        <button class="button button-dark" type="submit">Send cake request on WhatsApp ↗</button>
+      </form></div>
     </section>
 
     <section class="visit-section section-pad" id="visit">
@@ -91,6 +117,6 @@
     <section class="final-cta"><p class="eyebrow">YOUR NEXT HAPPY MOMENT</p><h2>Make today<br>a <em>BIG TREAT</em> day.</h2><a class="button button-light" href="https://glovoapp.com/ng/en/island-lagos/big-treat-los?utm_source=google&utm_medium=organic&utm_campaign=google_reserve_place_order_action" target="_blank" rel="noopener">Let’s get you something good <span>↗</span></a></section>
   </main>
 
-  <footer class="footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">BT<span>✳</span></span><span class="brand-copy"><strong>BIG TREAT</strong><small>PLC · BAKERY & MORE</small></span></a><p>A little treat. A lot of happiness.</p><span>© <span id="year"></span> BIG TREAT PLC</span><a href="#top" class="back-top">BACK TO TOP ↑</a></footer>
+  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true"><div class="cart-head"><div><small>YOUR SELECTION</small><h2>Your treat bag</h2></div><button class="cart-close" type="button" aria-label="Close bag">×</button></div><div class="cart-items"><p class="cart-empty">Your bag is waiting for something lovely.</p></div><div class="cart-foot"><p>Prices and availability will be confirmed by BIG TREAT.</p><button class="button button-dark cart-whatsapp" type="button" disabled>Enquire on WhatsApp ↗</button></div></aside><div class="cart-backdrop"></div><div class="lightbox" role="dialog" aria-modal="true" aria-label="Gallery image viewer"><button class="lightbox-close" type="button" aria-label="Close image">×</button><img src="" alt=""></div><a class="whatsapp-float" href="https://wa.me/2348037173866?text=Hello%20BIG%20TREAT%20PLC%2C%20I%20would%20like%20to%20make%20an%20enquiry." target="_blank" rel="noopener" aria-label="Chat with BIG TREAT on WhatsApp"><span>✆</span><b>Chat with us</b></a><footer class="footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">BT<span>✳</span></span><span class="brand-copy"><strong>BIG TREAT</strong><small>PLC · BAKERY & MORE</small></span></a><p>A little treat. A lot of happiness.</p><span>© <span id="year"></span> BIG TREAT PLC</span><a href="#top" class="back-top">BACK TO TOP ↑</a></footer>
 </body>
 </html>
