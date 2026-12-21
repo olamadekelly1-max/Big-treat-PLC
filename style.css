@@ -5,3 +5,16 @@
 .brand-logo{display:block;width:clamp(88px,10vw,124px);height:auto;max-height:58px;object-fit:contain;object-position:left center;}
 .footer-logo{width:112px;max-height:64px;}
 @media(max-width:760px){.brand-logo{width:92px;max-height:48px;}.footer-logo{width:104px;max-height:58px;}}
+
+
+/* Brand intro: lightweight, responsive logo reveal */
+.loader{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;background:radial-gradient(ellipse at 50% 45%,#563021 0%,#241510 48%,#140d0a 100%);color:#f5efe5;opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+.loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-glass{width:min(66vw,310px);aspect-ratio:1;display:grid;place-items:center;padding:22px;border:1px solid rgba(255,255,255,.55);border-radius:34px;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.035));box-shadow:inset 0 1px 1px #ffffff55,0 22px 65px #0008;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:brandReveal .85s cubic-bezier(.2,.8,.2,1) both}
+.loader-logo{display:block;width:100%;height:100%;object-fit:contain;border-radius:50%;animation:logoSettle .9s ease both}
+.loader-line{height:2px;width:min(38vw,150px);background:linear-gradient(90deg,transparent,var(--gold),transparent);transform-origin:center;animation:loadline 1.2s ease-in-out infinite}
+.loader small{font-size:9px;letter-spacing:.2em;text-align:center;color:#e7d7c7}
+@keyframes brandReveal{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes logoSettle{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+@media(max-width:480px){.loader-glass{width:min(72vw,260px);padding:17px;border-radius:27px}.loader small{font-size:8px;letter-spacing:.14em}}
+@media(prefers-reduced-motion:reduce){.loader-glass,.loader-logo,.loader-line{animation:none}.loader{transition:none}}
