@@ -14,7 +14,7 @@
   const reveals=$$('.reveal');
   if('IntersectionObserver'in window&&!reduce){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});reveals.forEach(el=>io.observe(el))}else reveals.forEach(el=>el.classList.add('visible'));
   $('#year').textContent=new Date().getFullYear();
-  addEventListener('load',()=>{$('.loader')?.classList.add('done');document.body.classList.remove('loading')});document.body.classList.add('loading');
+  document.body.classList.add('loading');\n  const intro=$('.loader');\n  const finishIntro=()=>{intro?.classList.add('done');document.body.classList.remove('loading')};\n  if(reduce){finishIntro()}else{addEventListener('load',()=>setTimeout(finishIntro,2550),{once:true});setTimeout(finishIntro,4200)}
 
   // Filterable catalogue
   $$('.filter-chip').forEach(btn=>btn.addEventListener('click',()=>{$$('.filter-chip').forEach(b=>b.classList.toggle('active',b===btn));$$('.product-card').forEach(card=>{const show=btn.dataset.filter==='all'||card.dataset.category===btn.dataset.filter;card.classList.toggle('is-hidden',!show)})}));
