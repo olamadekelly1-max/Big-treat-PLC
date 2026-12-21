@@ -3,14 +3,14 @@
   const header=$('.site-header'),nav=$('.main-nav'),links=$$('.nav-link'),glider=$('.nav-glider'),cursorGlass=$('.nav-cursor-glass'),toggle=$('.menu-toggle');
   const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const WA='2348037173866';
-  // Short branded intro; the page itself loads underneath without waiting on animation.
+  // Keep the brand intro visible long enough to actually be seen.
+  // Reduced-motion users get the same intro as a still image, not a skipped screen.
   const intro=$('#brand-intro');
-  let introClosed=false;
-  const closeIntro=()=>{if(introClosed)return;introClosed=true;intro?.classList.add('done');document.body.classList.remove('loading');window.setTimeout(()=>intro?.remove(),650)};
   if(intro){
-    const safetyTimer=window.setTimeout(closeIntro,2400);
-    window.addEventListener('load',()=>window.setTimeout(()=>{window.clearTimeout(safetyTimer);closeIntro()},450),{once:true});
-    if(reduce)closeIntro();
+    window.setTimeout(()=>{
+      intro.classList.add('done');
+      window.setTimeout(()=>intro.remove(),700);
+    },3200);
   }
   const moveGlass=link=>{if(!link||innerWidth<=760)return;const nr=nav.getBoundingClientRect(),lr=link.getBoundingClientRect();const x=lr.left-nr.left;glider.style.width=lr.width+'px';glider.style.transform='translateX('+x+'px)';if(cursorGlass){cursorGlass.style.width=lr.width+'px';cursorGlass.style.transform='translateX('+x+'px)'}};
   links.forEach(a=>{a.addEventListener('mouseenter',()=>moveGlass(a));a.addEventListener('focus',()=>moveGlass(a));a.addEventListener('click',()=>{links.forEach(x=>x.classList.toggle('active',x===a));nav.classList.remove('open');toggle?.setAttribute('aria-expanded','false')})});
