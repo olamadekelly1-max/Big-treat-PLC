@@ -1,74 +1,40 @@
 (() => {
-  const header = document.querySelector('.site-header');
-  const nav = document.querySelector('.main-nav');
-  const links = [...document.querySelectorAll('.nav-link')];
-  const glider = document.querySelector('.nav-glider');
-  const toggle = document.querySelector('.menu-toggle');
-  const sections = [...document.querySelectorAll('main section[id]')];
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+  const header=$('.site-header'),nav=$('.main-nav'),links=$$('.nav-link'),glider=$('.nav-glider'),cursorGlass=$('.nav-cursor-glass'),toggle=$('.menu-toggle');
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const WA='2348037173866';
+  const moveGlass=link=>{if(!link||innerWidth<=760)return;const nr=nav.getBoundingClientRect(),lr=link.getBoundingClientRect();const x=lr.left-nr.left;glider.style.width=lr.width+'px';glider.style.transform='translateX('+x+'px)';if(cursorGlass){cursorGlass.style.width=lr.width+'px';cursorGlass.style.transform='translateX('+x+'px)'}};
+  links.forEach(a=>{a.addEventListener('mouseenter',()=>moveGlass(a));a.addEventListener('focus',()=>moveGlass(a));a.addEventListener('click',()=>{links.forEach(x=>x.classList.toggle('active',x===a));nav.classList.remove('open');toggle?.setAttribute('aria-expanded','false')})});
+  nav?.addEventListener('mouseleave',()=>moveGlass($('.nav-link.active')));
+  window.addEventListener('resize',()=>moveGlass($('.nav-link.active')));
+  const sections=$$('main section[id]');
+  const scrollUpdate=()=>{header?.classList.toggle('scrolled',scrollY>35);let current='home';sections.forEach(s=>{if(scrollY>=s.offsetTop-180)current=s.id});links.forEach(a=>{const active=a.getAttribute('href')==='#'+current;a.classList.toggle('active',active);if(active)moveGlass(a)})};
+  addEventListener('scroll',scrollUpdate,{passive:true});scrollUpdate();addEventListener('load',()=>moveGlass($('.nav-link.active')));
+  toggle?.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation')});
+  const reveals=$$('.reveal');
+  if('IntersectionObserver'in window&&!reduce){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});reveals.forEach(el=>io.observe(el))}else reveals.forEach(el=>el.classList.add('visible'));
+  $('#year').textContent=new Date().getFullYear();
+  addEventListener('load',()=>{$('.loader')?.classList.add('done');document.body.classList.remove('loading')});document.body.classList.add('loading');
 
-  const positionGlider = (link) => {
-    if (!glider || !link || window.innerWidth <= 760) return;
-    const navRect = nav.getBoundingClientRect();
-    const linkRect = link.getBoundingClientRect();
-    glider.style.width = linkRect.width + 'px';
-    glider.style.transform = 'translateX(' + (linkRect.left - navRect.left) + 'px)';
-  };
+  // Filterable catalogue
+  $$('.filter-chip').forEach(btn=>btn.addEventListener('click',()=>{$$('.filter-chip').forEach(b=>b.classList.toggle('active',b===btn));$$('.product-card').forEach(card=>{const show=btn.dataset.filter==='all'||card.dataset.category===btn.dataset.filter;card.classList.toggle('is-hidden',!show)})}));
 
-  links.forEach(link => {
-    link.addEventListener('mouseenter', () => positionGlider(link));
-    link.addEventListener('focus', () => positionGlider(link));
-    link.addEventListener('click', () => {
-      links.forEach(item => item.classList.toggle('active', item === link));
-      nav.classList.remove('open');
-      toggle?.setAttribute('aria-expanded', 'false');
-    });
-  });
-  nav?.addEventListener('mouseleave', () => positionGlider(document.querySelector('.nav-link.active')));
-  window.addEventListener('resize', () => positionGlider(document.querySelector('.nav-link.active')));
+  // Enquiry bag: no invented prices; final quote is confirmed by the bakery.
+  const bag=new Map(),drawer=$('#cart-drawer'),backdrop=$('.cart-backdrop');
+  const openBag=()=>{drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');backdrop.classList.add('show')};
+  const closeBag=()=>{drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');backdrop.classList.remove('show')};
+  const renderBag=()=>{const items=$('.cart-items');items.innerHTML='';let count=0;bag.forEach((qty,name)=>{count+=qty;const row=document.createElement('div');row.className='cart-row';const info=document.createElement('div');const title=document.createElement('strong');title.textContent=name;const note=document.createElement('small');note.textContent='Price to be confirmed';info.append(title,note);const controls=document.createElement('div');controls.className='quantity-controls';const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','Remove one '+name);minus.addEventListener('click',()=>{const n=(bag.get(name)||0)-1;if(n<=0)bag.delete(name);else bag.set(name,n);renderBag()});const number=document.createElement('span');number.textContent=qty;const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','Add one '+name);plus.addEventListener('click',()=>{bag.set(name,(bag.get(name)||0)+1);renderBag()});controls.append(minus,number,plus);row.append(info,controls);items.append(row)});if(!count){const empty=document.createElement('p');empty.className='cart-empty';empty.textContent='Your bag is waiting for something lovely.';items.append(empty)}$$('.cart-count').forEach(x=>x.textContent=count);$('.cart-whatsapp').disabled=!count};
+  $$('.add-cart').forEach(btn=>btn.addEventListener('click',()=>{const name=btn.dataset.product;bag.set(name,(bag.get(name)||0)+1);renderBag();openBag()}));
+  $('.cart-trigger')?.addEventListener('click',openBag);$('.cart-close')?.addEventListener('click',closeBag);backdrop?.addEventListener('click',closeBag);
+  $('.cart-whatsapp')?.addEventListener('click',()=>{const lines=[...bag].map(([name,qty])=>qty+' × '+name);const message='Hello BIG TREAT PLC, I would like to enquire about these items:\n'+lines.join('\n')+'\nPlease confirm availability and prices.';window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(message),'_blank','noopener')});
+  addEventListener('keydown',e=>{if(e.key==='Escape'){closeBag();closeLightbox()}});
 
-  const onScroll = () => {
-    header?.classList.toggle('scrolled', window.scrollY > 35);
-    let current = 'home';
-    sections.forEach(section => {
-      if (window.scrollY >= section.offsetTop - 180) current = section.id;
-    });
-    links.forEach(link => {
-      const active = link.getAttribute('href') === '#' + current;
-      link.classList.toggle('active', active);
-      if (active) positionGlider(link);
-    });
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-  window.addEventListener('load', () => positionGlider(document.querySelector('.nav-link.active')));
+  // WhatsApp custom cake request
+  $('#cake-form')?.addEventListener('submit',e=>{e.preventDefault();const data=new FormData(e.currentTarget);const message=['Hello BIG TREAT PLC, I would like to request a custom cake.','Name: '+data.get('customer'),'Phone: '+data.get('phone'),'Occasion: '+data.get('occasion'),'Preferred date: '+data.get('date'),'Size/servings: '+(data.get('size')||'Not specified'),'Design/flavour notes: '+(data.get('notes')||'Not specified')].join('\n');window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(message),'_blank','noopener')});
 
-  toggle?.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-  });
-
-  const revealItems = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.14 });
-    revealItems.forEach(item => observer.observe(item));
-  } else {
-    revealItems.forEach(item => item.classList.add('visible'));
-  }
-
-  document.getElementById('year').textContent = new Date().getFullYear();
-  window.addEventListener('load', () => {
-    document.querySelector('.loader')?.classList.add('done');
-    document.body.classList.remove('loading');
-  });
-  document.body.classList.add('loading');
-  window.addEventListener('load', () => document.body.classList.remove('loading'));
+  // Accessible gallery and product lightbox
+  const lightbox=$('.lightbox'),lightboxImg=$('.lightbox img');
+  function closeLightbox(){lightbox?.classList.remove('open');if(lightboxImg)lightboxImg.src=''}
+  $$('.lightbox-trigger,.gallery-item').forEach(el=>el.addEventListener('click',()=>{const img=$('img',el);if(!img)return;lightboxImg.src=img.currentSrc||img.src;lightboxImg.alt=img.alt;lightbox.classList.add('open')}));
+  $('.lightbox-close')?.addEventListener('click',closeLightbox);lightbox?.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox()});
 })();
